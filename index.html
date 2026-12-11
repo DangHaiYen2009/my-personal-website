@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaiYenDang's Portfolio</title>
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f3ed;
+            color: #263449;
+            line-height: 1.7;
+        }
+
+        :root {
+            --navy: #172a46;
+            --gold: #c5a46d;
+            --cream: #f5f3ed;
+            --white: #ffffff;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px #0002;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            padding: 60px 10%;
+            background: linear-gradient(135deg, #172a46, #304a68);
+            color: white;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            max-width: 500px;
+            animation: slideLeft 1s ease;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: var(--gold);
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            color: #d9e0e9;
+        }
+
+        .hero img {
+            width: 260px;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 130px 130px 20px 20px;
+            border: 5px solid var(--gold);
+            box-shadow: 0 10px 35px #0005;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            background: white;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 75px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            color: var(--navy);
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        /* ===== BIO ===== */
+        .bio-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0000000d;
+        }
+
+        .bio-box p {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bio-box strong {
+            color: var(--navy);
+        }
+
+        /* ===== HOBBIES ===== */
+        #hobbies {
+            background: #eae8e0;
+        }
+
+        .hobby-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .hobby-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: 0 4px 15px #0000000a;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 25px #172a4620;
+        }
+
+        .hobby-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== DREAMS ===== */
+        .dream-box {
+            background: var(--navy);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dream-box h3 {
+            color: var(--gold);
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* ===== MUSIC ===== */
+        #music {
+            background: #eae8e0;
+            text-align: center;
+        }
+
+        .music-box {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #0001;
+        }
+
+        iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 13px;
+            }
+
+            .hero-text h1 {
+                font-size: 35px;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">HỒ SƠ CỦA TÔI</div>
+
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#bio">Về tôi</a>
+            <a href="#hobbies">Sở thích</a>
+            <a href="#dreams">Ước mơ</a>
+            <a href="#music">Nhạc yêu thích</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+
+        <div class="hero-text">
+            <p>CHÀO MỪNG ĐẾN VỚI HỒ SƠ CỦA MÌNH</p>
+
+            <h1>Xin chào, tớ là <span>HẢI YÊN</span></h1>
+
+            <p>
+                Chào mừng bạn đến với không gian cá nhân của mình.
+                Đây là nơi mình chia sẻ câu chuyện, sở thích
+                và những ước mơ của bản thân.
+            </p>
+
+            <a href="#bio" class="btn">Khám phá thêm →</a>
+        </div>
+
+        <!-- My image -->
+        <img src="myimage2.webp" alt="Ảnh cá nhân">
+    </div>
+
+
+    <!-- BIO -->
+    <section id="bio">
+
+        <h2 class="section-title">
+            VỀ <span>TÔI</span>
+        </h2>
+
+        <div class="bio-box">
+
+            <p><strong>😁 Họ và tên:</strong> Đặng Hải Yên</p>
+
+            <p><strong>✌️ Ngày sinh:</strong> 05/01/2009</p>
+
+            <p><strong>♑️ Cung hoàng đạo:</strong> Ma Kết</p>
+
+            <p><strong>🌱 Quê quán:</strong> Đại Đồng, Hưng Yên, Việt Nam</p>
+
+            <p><strong>🏫 Trường học:</strong> Trường THPT Chuyên Hưng Yên</p>
+
+            <p><strong>🎒 Lớp học:</strong> K30 Tin</p>
+
+            <p><strong>📚 Môn học yêu thích:</strong> Toán, Vật lý, Tiếng Anh</p>
+
+            <p><strong>❤️ Tính cách:</strong> Nhạy cảm · Cẩn thận · Ham học hỏi</p>
+
+            <p><strong>👑 Trích dẫn yêu thích:</strong> 
+            "Tôi cũng chẳng biết lựa chọn nào là tốt nhất cho đến khi nó xảy ra.
+            Vậy cho nên, hãy đưa ra lựa chọn mà bạn ít hối hận nhất và chấp nhận
+            sống tiếp với lựa chọn đó" - Levi Ackerman.</p>
+
+            <p>
+                <strong>🔑 Giới thiệu:</strong>
+                Mình là một người yêu thích khám phá tri thức,
+                sáng tạo và luôn mong muốn phát triển bản thân
+                qua từng ngày.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOBBIES -->
+    <section id="hobbies">
+
+        <h2 class="section-title">
+            <span>SỞ THÍCH</span> CỦA TÔI
+        </h2>
+
+        <div class="hobby-container">
+
+            <div class="hobby-card"
+                 onclick="showMessage('Mình yêu thích khám phá những kiến thức mới!')">
+                <div class="icon">📚</div>
+                <h3>Đọc sách</h3>
+                <p>Đọc sách và khám phá tri thức.</p>
+            </div>
+
+            <div class="hobby-card"
+                 onclick="showMessage('Nghệ thuật giúp mình thể hiện sự sáng tạo!')">
+                <div class="icon">🎨</div>
+                <h3>Nghệ thuật</h3>
+                <p>Sáng tạo và đưa chúng vào quá trình tư duy.</p>
+            </div>
+
+            <div class="hobby-card"
+                 onclick="showMessage('Âm nhạc luôn là một phần thú vị trong cuộc sống!')">
+                <div class="icon">🎵</div>
+                <h3>Âm nhạc</h3>
+                <p>Thưởng thức những giai điệu yêu thích.</p>
+            </div>
+
+            <div class="hobby-card"
+                 onclick="showMessage('Công nghệ mở ra vô vàn điều thú vị!')">
+                <div class="icon">💻</div>
+                <h3>Công nghệ</h3>
+                <p>Tìm hiểu công nghệ và ứng dụng vào cuộc sống.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DREAMS -->
+    <section id="dreams">
+
+        <h2 class="section-title">
+            <span>ƯỚC MƠ</span> CỦA TÔI
+        </h2>
+
+        <div class="dream-box">
+
+            <h3>THAM VỌNG LỚN TỪ NHỮNG KHỞI ĐẦU NHỎ</h3>
+
+            <p>
+                Mình mong muốn trở thành một người có kiến thức,
+                bản lĩnh và khả năng tự chủ trong cuộc sống.
+                Mình hy vọng có thể bước chân vào ngôi trường đại học
+                mơ ước, khám phá thế giới và tạo ra những giá trị
+                tích cực cho cộng đồng.
+                Mình khao khát được tìm hiểu bản thân, khai thác điểm mạnh
+                của mình để tạo ra giá trị thực tế.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MUSIC -->
+    <section id="music">
+
+        <h2 class="section-title">
+            <span>BÀI HÁT YÊU THÍCH</span> CỦA TÔI
+        </h2>
+
+        <div class="music-box">
+
+            <h3>🎧 Bài hát yêu thích của tôi</h3>
+
+            <p>Một giai điệu mình yêu thích và truyền cảm hứng, động lực cho mình.</p>
+
+            <!-- Video YouTube -->
+             <iframe
+                src="https://www.youtube.com/embed/1kehqCLudyg?list=RD1kehqCLudyg"
+                title="Favorite Music"
+                allow="accelerometer; autoplay; clipboard-write;
+                       encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>Được thiết kế bởi <span>♥</span> ĐẶNG HẢI YÊN</p>
+
+        <p>© 2026 My Personal Website</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function showMessage(message) {
+            alert(message);
+        }
+
+    </script>
+
+</body>
+</html>
+
+
